@@ -13,238 +13,244 @@
       --warm: #f6f5f1;
       --border: #e4e2dc;
       --ink: #111110;
-      --mid: #58564f;
+      --mid: #5a5855;
       --faint: #9a9890;
       --green: #2a7a4b;
       --green-bg: #eaf4ee;
-      --r: 10px;
+      --blue: #2563a8;
+      --blue-bg: #eaf0f9;
+      --amber: #b45309;
+      --amber-bg: #fef3e2;
+      --r: 12px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--white);
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-    }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--ink); -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
     /* ── NAV ── */
     nav {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.93);
-      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.93); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      height: 56px;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0 48px;
+      height: 56px; display: flex; justify-content: space-between; align-items: center; padding: 0 52px;
     }
     .nav-name { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
     .nav-links { display: flex; gap: 32px; font-size: 13px; color: var(--mid); }
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover { color: var(--ink); transition: color .15s; }
 
     /* ── HERO ── */
     .hero {
-      max-width: 1200px; margin: 0 auto;
-      padding: 80px 48px 64px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end;
+      max-width: 1200px; margin: 0 auto; padding: 88px 52px 72px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
     }
-    .hero-left {}
-    .hero-tag {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--mid); margin-bottom: 24px;
-    }
+    .hero-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-bottom: 22px; }
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(44px, 5.5vw, 72px);
-      font-weight: 400; line-height: 1.08; letter-spacing: -0.02em;
-      margin-bottom: 24px;
+      font-size: clamp(40px, 5vw, 64px); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 22px;
     }
     .hero h1 em { font-style: italic; color: var(--mid); }
-    .hero-bio {
-      font-size: 16px; color: var(--mid); line-height: 1.7; max-width: 440px;
-    }
-    .hero-right {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
-      border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
-    }
-    .hero-stat {
-      background: var(--warm);
-      padding: 28px 24px;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-stat:nth-child(2n) { border-right: none; }
-    .hero-stat:nth-last-child(-n+2) { border-bottom: none; }
-    .hs-val {
-      font-family: 'Playfair Display', serif;
-      font-size: 36px; font-weight: 400; line-height: 1; margin-bottom: 6px;
-    }
-    .hs-grow { font-size: 12px; color: var(--green); font-weight: 600; margin-bottom: 4px; }
-    .hs-lbl { font-size: 12px; color: var(--mid); line-height: 1.4; }
+    .hero-bio { font-size: 17px; color: var(--mid); line-height: 1.75; }
 
-    /* ── SHARED SECTION WRAPPER ── */
-    .section { padding: 72px 48px; max-width: 1200px; margin: 0 auto; }
-    .stripe { background: var(--warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .stripe .section { max-width: 1200px; }
+    /* attributed stats — not a grid, flowing numbers */
+    .attr-stats { display: flex; flex-direction: column; gap: 0; }
+    .attr-region {
+      padding: 28px 32px;
+      border: 1px solid var(--border); border-radius: var(--r);
+      margin-bottom: 12px; background: var(--warm);
+    }
+    .attr-region-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 16px; }
+    .attr-total { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; line-height: 1; margin-bottom: 4px; }
+    .attr-pct { font-size: 13px; color: var(--mid); margin-bottom: 16px; }
+    .attr-channels { display: flex; gap: 20px; }
+    .attr-ch { flex: 1; }
+    .attr-ch-name { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+    .attr-ch-val { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+    .attr-ch-grow { font-size: 12px; font-weight: 600; }
+    .attr-ch-grow.up { color: var(--green); }
+    .attr-ch-grow.note { color: var(--amber); }
+
+    /* ── DIVIDER ── */
     .divider { height: 1px; background: var(--border); }
+    .stripe { background: var(--warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 
-    .label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--mid); margin-bottom: 10px;
-    }
-    .title {
-      font-family: 'Playfair Display', serif;
-      font-size: 32px; font-weight: 400; margin-bottom: 8px;
-    }
-    .subtitle { font-size: 15px; color: var(--mid); line-height: 1.65; max-width: 520px; margin-bottom: 44px; }
+    /* ── SECTION WRAPPER ── */
+    .sec { max-width: 1200px; margin: 0 auto; padding: 80px 52px; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-bottom: 10px; }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 400; margin-bottom: 10px; }
+    .sec-sub { font-size: 15px; color: var(--mid); line-height: 1.7; max-width: 580px; margin-bottom: 52px; }
 
-    /* ── SCREENSHOT ── */
-    .shot {
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      overflow: hidden;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
-    }
-    .shot img { width: 100%; }
-
-    /* ── ACCOUNT SECTION ── */
-    .accounts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .acc-card { border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
-    .acc-screen { overflow: hidden; max-height: 340px; }
-    .acc-screen img { width: 100%; object-fit: cover; object-position: top; }
-    .acc-footer { padding: 20px 24px; background: var(--white); border-top: 1px solid var(--border); }
-    .acc-region { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); margin-bottom: 8px; }
-    .acc-revenue { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 4px; }
-    .acc-meta { font-size: 13px; }
-    .up { color: var(--green); font-weight: 600; }
-
-    /* ── CAMPAIGNS ── */
-    .camp-row {
-      display: grid; grid-template-columns: 3fr 2fr; gap: 40px;
-      align-items: center; padding: 52px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .camp-row:first-child { padding-top: 0; }
-    .camp-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .camp-row.flip { direction: rtl; }
-    .camp-row.flip > * { direction: ltr; }
-
-    .camp-shot { position: relative; }
-    .camp-shot .shot img {
-      width: 100%;
-      max-height: 480px;
-      object-fit: cover;
-      object-position: top left;
-    }
-
-    .camp-info {}
-    .camp-type { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 12px; }
-    .camp-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; line-height: 1.3; margin-bottom: 20px; }
-    .camp-strategy {
-      font-size: 13px; color: var(--mid); line-height: 1.7;
-      padding: 14px 16px; background: var(--warm);
-      border-left: 3px solid var(--border); border-radius: 0 6px 6px 0;
+    /* ── ACCOUNT PERFORMANCE ── */
+    .acc-block {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
       margin-bottom: 24px;
     }
-    .camp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
-    .cstat {
-      background: var(--white); padding: 16px 18px;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .cstat:nth-child(2n) { border-right: none; }
-    .cstat:nth-last-child(-n+2) { border-bottom: none; }
-    .cv { font-size: 22px; font-weight: 700; line-height: 1; margin-bottom: 3px; }
-    .cl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); }
-    .cs { font-size: 11px; color: var(--faint); margin-top: 2px; }
+    .acc-block.flip { direction: rtl; }
+    .acc-block.flip > * { direction: ltr; }
+    .acc-screenshot { overflow: hidden; max-height: 400px; border-right: 1px solid var(--border); }
+    .acc-block.flip .acc-screenshot { border-right: none; border-left: 1px solid var(--border); }
+    .acc-screenshot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .acc-numbers { padding: 40px 44px; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+    .acc-region-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 16px; }
+    .acc-big { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 400; line-height: 1; margin-bottom: 6px; }
+    .acc-yoy { display: inline-flex; align-items: center; gap: 6px; background: var(--green-bg); color: var(--green); font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 100px; margin-bottom: 28px; }
+    .acc-channel-row { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--border); }
+    .acc-ch-name { font-size: 14px; font-weight: 500; }
+    .acc-ch-right { text-align: right; }
+    .acc-ch-amt { font-size: 18px; font-weight: 700; }
+    .acc-ch-detail { font-size: 12px; color: var(--mid); margin-top: 2px; }
+    .acc-ch-detail .up { color: var(--green); font-weight: 600; }
+    .acc-ch-detail .note-color { color: var(--amber); font-weight: 600; }
 
-    /* ── SMS GRID ── */
-    .sms-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-    .sms-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .sc {
-      background: var(--warm); border: 1px solid var(--border);
-      border-radius: var(--r); padding: 20px;
+    /* ── CAMPAIGN ROWS ── */
+    .camp-block {
+      display: grid; grid-template-columns: 55% 45%; gap: 0;
+      border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
+      margin-bottom: 24px;
     }
-    .sc-name { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-bottom: 12px; min-height: 28px; }
+    .camp-block.flip { direction: rtl; }
+    .camp-block.flip > * { direction: ltr; }
+    .camp-img { overflow: hidden; border-right: 1px solid var(--border); }
+    .camp-block.flip .camp-img { border-right: none; border-left: 1px solid var(--border); }
+    .camp-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; max-height: 520px; }
+    .camp-data { padding: 36px 36px; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+    .camp-type-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 12px; }
+    .camp-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; line-height: 1.35; margin-bottom: 16px; }
+    .camp-note { font-size: 13px; color: var(--mid); line-height: 1.7; padding: 14px 16px; border-left: 3px solid var(--border); margin-bottom: 24px; }
+    .camp-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cm {
+      padding: 14px 16px; border-radius: 8px;
+      border-top: 3px solid;
+    }
+    .cm.open-rate  { background: var(--blue-bg);  border-top-color: var(--blue); }
+    .cm.click-rate { background: var(--amber-bg); border-top-color: var(--amber); }
+    .cm.order-rate { background: var(--green-bg); border-top-color: var(--green); }
+    .cm.revenue    { background: #f0f0ef;          border-top-color: var(--ink); }
+    .cm-val { font-size: 22px; font-weight: 700; line-height: 1; margin-bottom: 3px; }
+    .cm.open-rate  .cm-val { color: var(--blue); }
+    .cm.click-rate .cm-val { color: var(--amber); }
+    .cm.order-rate .cm-val { color: var(--green); }
+    .cm.revenue    .cm-val { color: var(--ink); }
+    .cm-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); }
+    .cm-sub { font-size: 11px; color: var(--faint); margin-top: 2px; }
+
+    /* ── SMS TABS ── */
+    .sms-tabs { display: flex; gap: 0; margin-bottom: 36px; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; width: fit-content; }
+    .sms-tab {
+      padding: 12px 32px; font-size: 14px; font-weight: 500;
+      background: var(--white); color: var(--mid); cursor: pointer;
+      border: none; outline: none; transition: all .2s;
+    }
+    .sms-tab:first-child { border-right: 1px solid var(--border); }
+    .sms-tab.active { background: var(--ink); color: var(--white); }
+    .sms-tab:hover:not(.active) { background: var(--warm); color: var(--ink); }
+    .sms-panel { display: none; }
+    .sms-panel.active { display: block; }
+
+    /* SMS campaigns panel */
+    .sms-camp-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .sms-screenshot { border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .sms-screenshot img { width: 100%; }
+    .sms-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+    .sc {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 20px;
+      transition: box-shadow .2s;
+    }
+    .sc:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .sc-name { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-bottom: 12px; min-height: 26px; }
     .sc-rev { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 2px; }
     .sc-aov { font-size: 11px; color: var(--faint); margin-bottom: 12px; }
     .sc-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; border-top: 1px solid var(--border); }
     .sc-row .sl { color: var(--mid); }
-    .sc-row .sv { font-weight: 600; }
+    .sc-row .sv { font-weight: 700; }
 
-    /* ── FLOWS SECTION ── */
-    .flows-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start; }
-    .flow-cards { display: flex; flex-direction: column; gap: 12px; }
+    /* SMS flows panel */
+    .flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
     .fc {
       border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
+      transition: box-shadow .2s;
     }
-    .fc-top { background: var(--ink); color: #fff; padding: 20px 22px; }
-    .fc-name { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
-    .fc-ctr { font-family: 'Playfair Display', serif; font-size: 32px; line-height: 1; }
+    .fc:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); }
+    .fc-top { background: var(--ink); color: #fff; padding: 24px 24px 20px; }
+    .fc-name { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 10px; }
+    .fc-ctr { font-family: 'Playfair Display', serif; font-size: 40px; line-height: 1; }
     .fc-ctr-lbl { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; }
-    .fc-bot { padding: 14px 22px; background: var(--white); }
-    .fc-row { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .fc-bot { padding: 16px 24px; background: var(--white); }
+    .fc-row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border); }
     .fc-row:last-child { border-bottom: none; }
     .fc-row .fl { color: var(--mid); }
-    .fc-row .fv { font-weight: 600; }
+    .fc-row .fv { font-weight: 700; }
 
-    /* ── STRATEGY ── */
-    .strat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
-    .strat-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 30px 26px; }
-    .sn { font-family: 'Playfair Display', serif; font-size: 44px; color: var(--border); line-height: 1; margin-bottom: 16px; }
-    .st { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-    .sd { font-size: 13px; color: var(--mid); line-height: 1.7; }
+    /* Flow screenshot section */
+    .flow-shot-wrap { border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.07); margin-bottom: 0; }
+    .flow-shot-wrap img { width: 100%; }
+
+    /* ── AUTOMATION ── */
+    .auto-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 48px; align-items: start; }
+    .auto-shot { border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .auto-shot img { width: 100%; }
+    .auto-points { display: flex; flex-direction: column; gap: 20px; }
+    .auto-point { padding: 22px 22px; background: var(--white); border: 1px solid var(--border); border-radius: var(--r); }
+    .ap-num { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--border); line-height: 1; margin-bottom: 8px; }
+    .ap-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .ap-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+
+    /* ── HOW I WORK ── */
+    .how-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
+    .how-card {
+      padding: 32px 30px; border: 1px solid var(--border); border-radius: var(--r);
+      background: var(--white); transition: box-shadow .2s;
+    }
+    .how-card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.07); }
+    .how-icon { font-size: 28px; margin-bottom: 16px; }
+    .how-title { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+    .how-desc { font-size: 14px; color: var(--mid); line-height: 1.75; }
+    .channel-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill {
+      background: var(--warm); border: 1px solid var(--border);
+      border-radius: 100px; padding: 5px 14px; font-size: 12px; color: var(--mid); font-weight: 500;
+    }
 
     /* ── CONTACT ── */
-    .contact-wrap {
-      padding: 100px 48px; text-align: center;
-    }
-    .contact-wrap h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 52px; font-weight: 400; margin-bottom: 14px;
-    }
+    .contact-wrap { padding: 100px 52px; text-align: center; }
+    .contact-wrap h2 { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 400; margin-bottom: 14px; }
     .contact-wrap p { font-size: 16px; color: var(--mid); margin-bottom: 36px; }
-    .btn {
-      display: inline-block; background: var(--ink); color: #fff;
-      padding: 15px 40px; border-radius: 100px; font-size: 14px;
-      font-weight: 500; letter-spacing: 0.04em; transition: opacity 0.2s;
-    }
+    .btn { display: inline-block; background: var(--ink); color: #fff; padding: 15px 40px; border-radius: 100px; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; transition: opacity .2s; }
     .btn:hover { opacity: 0.7; }
 
     /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 48px;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: var(--faint);
-    }
+    footer { border-top: 1px solid var(--border); padding: 28px 52px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--faint); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 960px) {
-      nav { padding: 0 20px; }
-      .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 20px; }
-      .section { padding: 52px 20px; }
-      .accounts-grid { grid-template-columns: 1fr; }
-      .camp-row { grid-template-columns: 1fr; gap: 24px; }
-      .camp-row.flip { direction: ltr; }
-      .sms-layout { grid-template-columns: 1fr; }
-      .flows-layout { grid-template-columns: 1fr; }
-      .strat-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 20px; } .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 40px; padding: 52px 20px; }
+      .sec { padding: 56px 20px; }
+      .acc-block, .acc-block.flip { grid-template-columns: 1fr; direction: ltr; }
+      .acc-screenshot { border-right: none; border-bottom: 1px solid var(--border); max-height: 260px; }
+      .camp-block, .camp-block.flip { grid-template-columns: 1fr; direction: ltr; }
+      .camp-img { border-right: none; border-bottom: 1px solid var(--border); }
+      .camp-img img { max-height: 320px; }
+      .sms-camp-layout { grid-template-columns: 1fr; }
+      .flow-grid { grid-template-columns: 1fr; }
+      .auto-layout { grid-template-columns: 1fr; }
+      .how-grid { grid-template-columns: 1fr; }
       .contact-wrap { padding: 64px 20px; }
-      footer { padding: 20px; flex-direction: column; gap: 6px; text-align: center; }
+      footer { flex-direction: column; gap: 6px; text-align: center; padding: 20px; }
     }
     @media (max-width: 560px) {
-      .sms-cards { grid-template-columns: 1fr; }
+      .sms-cards-grid { grid-template-columns: 1fr; }
+      .camp-metrics { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
+<!-- ── NAV ── -->
 <nav>
   <span class="nav-name">Valentina Budu</span>
   <div class="nav-links">
@@ -252,158 +258,202 @@
     <a href="#campaigns">Campaigns</a>
     <a href="#sms">SMS</a>
     <a href="#automation">Automation</a>
+    <a href="#how">How I Work</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
 
-<!-- HERO -->
+<!-- ── HERO ── -->
 <div class="hero">
-  <div class="hero-left">
-    <p class="hero-tag">CRM Manager &nbsp;·&nbsp; Email &amp; SMS</p>
-    <h1>Lifecycle marketing<br>that <em>drives revenue.</em></h1>
-    <p class="hero-bio">I own email and SMS end-to-end — strategy, segmentation, flow architecture, campaign briefs, and results. Below is the proof.</p>
+  <div>
+    <p class="hero-tag">CRM Manager &nbsp;·&nbsp; Email, SMS, Push &amp; Loyalty</p>
+    <h1>I help brands turn<br>their list into a<br><em>revenue engine.</em></h1>
+    <p class="hero-bio">
+      Hi, I'm Valentina. I'm a CRM manager who builds the full picture — flows, campaigns, segmentation, and the strategy behind every send. I work across email, SMS, push, and loyalty, and I care as much about why something works as whether it does.
+    </p>
   </div>
-  <div class="hero-right">
-    <div class="hero-stat">
-      <div class="hs-val">$6.9M</div>
-      <div class="hs-grow">↑ 30.4% YoY</div>
-      <div class="hs-lbl">US Total Revenue<br>last 6 months</div>
+
+  <!-- Attributed revenue by region & channel -->
+  <div class="attr-stats">
+    <!-- US -->
+    <div class="attr-region">
+      <p class="attr-region-label">🇺🇸 United States &nbsp;·&nbsp; Last 6 months</p>
+      <div class="attr-total">$3.1M</div>
+      <p class="attr-pct" style="color:var(--mid)">Attributed revenue &nbsp;·&nbsp; <strong style="color:var(--ink)">44.84%</strong> of store revenue</p>
+      <div class="attr-channels">
+        <div class="attr-ch">
+          <div class="attr-ch-name">Email</div>
+          <div class="attr-ch-val">$2.58M</div>
+          <div class="attr-ch-grow up">↑ 22.9% YoY</div>
+        </div>
+        <div class="attr-ch">
+          <div class="attr-ch-name">SMS</div>
+          <div class="attr-ch-val">$527K</div>
+          <div class="attr-ch-grow up">↑ 51.9% YoY</div>
+        </div>
+      </div>
     </div>
-    <div class="hero-stat">
-      <div class="hs-val">£5.6M</div>
-      <div class="hs-grow">↑ 46.1% YoY</div>
-      <div class="hs-lbl">ROW Total Revenue<br>last 6 months</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hs-val">$527K</div>
-      <div class="hs-grow">↑ 51.9% YoY</div>
-      <div class="hs-lbl">US SMS Attributed<br>Revenue</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hs-val">+277%</div>
-      <div class="hs-grow">SMS Campaigns</div>
-      <div class="hs-lbl">US SMS Campaign<br>Revenue Growth</div>
+    <!-- ROW -->
+    <div class="attr-region">
+      <p class="attr-region-label">🌍 Rest of World &nbsp;·&nbsp; Last 6 months</p>
+      <div class="attr-total">£2.45M</div>
+      <p class="attr-pct" style="color:var(--mid)">Attributed revenue &nbsp;·&nbsp; <strong style="color:var(--ink)">43.5%</strong> of store revenue</p>
+      <div class="attr-channels">
+        <div class="attr-ch">
+          <div class="attr-ch-name">Email</div>
+          <div class="attr-ch-val">£2.25M</div>
+          <div class="attr-ch-grow up">↑ 38.9% YoY</div>
+        </div>
+        <div class="attr-ch">
+          <div class="attr-ch-name">SMS</div>
+          <div class="attr-ch-val">£202K</div>
+          <div class="attr-ch-grow note">↓ vol · Conv. +20% · AOV +15%</div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <div class="divider"></div>
 
-<!-- ACCOUNT PERFORMANCE -->
+<!-- ── ACCOUNT PERFORMANCE ── -->
 <div id="performance" class="stripe">
-  <div class="section">
-    <p class="label">Klaviyo · Oct 2025 – Apr 2026</p>
-    <h2 class="title">Account Performance</h2>
-    <p class="subtitle">Both accounts up strong YoY. The ROW SMS drop is intentional — I cut low-ROI markets, which lifted conversion +20%, RPR +37%, and AOV +15%.</p>
-    <div class="accounts-grid">
-      <div class="acc-card">
-        <div class="acc-screen">
-          <img src="screenshots/page_2.png" alt="US account Klaviyo dashboard" />
-        </div>
-        <div class="acc-footer">
-          <p class="acc-region">United States</p>
-          <div class="acc-revenue">$6,917,363.79</div>
-          <p class="acc-meta">
-            Email <span class="up">↑ 22.9%</span> &nbsp;·&nbsp;
-            SMS <span class="up">↑ 51.9%</span> &nbsp;·&nbsp;
-            Total <span class="up">↑ 30.4% YoY</span>
-          </p>
-        </div>
+  <div class="sec">
+    <p class="sec-label">Klaviyo · Oct 2025 – Apr 2026</p>
+    <h2 class="sec-title">Account Performance</h2>
+    <p class="sec-sub">Two accounts, two regions — both up significantly YoY. The ROW SMS decline is a deliberate strategic choice: I halved send volume by cutting low-ROI markets, which actually lifted conversion, repeat rate, and AOV.</p>
+
+    <!-- US -->
+    <div class="acc-block">
+      <div class="acc-screenshot">
+        <img src="screenshots/page_2.png" alt="US Klaviyo dashboard" />
       </div>
-      <div class="acc-card">
-        <div class="acc-screen">
-          <img src="screenshots/page_8.png" alt="ROW account Klaviyo dashboard" />
+      <div class="acc-numbers">
+        <p class="acc-region-tag">🇺🇸 United States</p>
+        <div class="acc-big">$6.9M</div>
+        <div class="acc-yoy">↑ 30.4% vs prior year</div>
+        <div class="acc-channel-row">
+          <span class="acc-ch-name">Email</span>
+          <div class="acc-ch-right">
+            <div class="acc-ch-amt">$2,575,374</div>
+            <div class="acc-ch-detail">Campaigns <span class="up">↑ 18.1%</span> &nbsp;·&nbsp; Flows <span class="up">↑ 29.4%</span></div>
+          </div>
         </div>
-        <div class="acc-footer">
-          <p class="acc-region">Rest of World</p>
-          <div class="acc-revenue">£5,631,718.99</div>
-          <p class="acc-meta">
-            Email <span class="up">↑ 38.9%</span> &nbsp;·&nbsp;
-            SMS optimised &nbsp;·&nbsp;
-            Total <span class="up">↑ 46.1% YoY</span>
-          </p>
+        <div class="acc-channel-row">
+          <span class="acc-ch-name">SMS</span>
+          <div class="acc-ch-right">
+            <div class="acc-ch-amt">$526,612</div>
+            <div class="acc-ch-detail">Campaigns <span class="up">↑ 277.8%</span> &nbsp;·&nbsp; Flows <span class="up">↑ 2.6%</span></div>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- ROW -->
+    <div class="acc-block flip">
+      <div class="acc-screenshot">
+        <img src="screenshots/page_8.png" alt="ROW Klaviyo dashboard" />
+      </div>
+      <div class="acc-numbers">
+        <p class="acc-region-tag">🌍 Rest of World</p>
+        <div class="acc-big">£5.6M</div>
+        <div class="acc-yoy">↑ 46.1% vs prior year</div>
+        <div class="acc-channel-row">
+          <span class="acc-ch-name">Email</span>
+          <div class="acc-ch-right">
+            <div class="acc-ch-amt">£2,247,504</div>
+            <div class="acc-ch-detail">Campaigns <span class="up">↑ 38.7%</span> &nbsp;·&nbsp; Flows <span class="up">↑ 39.2%</span></div>
+          </div>
+        </div>
+        <div class="acc-channel-row">
+          <span class="acc-ch-name">SMS (optimised)</span>
+          <div class="acc-ch-right">
+            <div class="acc-ch-amt">£202,042</div>
+            <div class="acc-ch-detail"><span class="note-color">-50% send volume</span> &nbsp;·&nbsp; Conv. <span class="up">+20%</span> &nbsp;·&nbsp; AOV <span class="up">+15%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
 <div class="divider"></div>
 
-<!-- EMAIL CAMPAIGNS -->
-<div id="campaigns" class="section">
-  <p class="label">Email Campaigns</p>
-  <h2 class="title">Campaign Work</h2>
-  <p class="subtitle">Brief writing, copy direction, audience strategy, and post-send analysis — all in-house.</p>
+<!-- ── CAMPAIGNS ── -->
+<div id="campaigns" class="sec">
+  <p class="sec-label">Email Campaigns</p>
+  <h2 class="sec-title">Campaign Work</h2>
+  <p class="sec-sub">From brief to send — I write the strategy, direct the copy angle, brief the designer, and own the results.</p>
 
   <!-- BFCM -->
-  <div class="camp-row">
-    <div class="camp-shot">
-      <div class="shot"><img src="screenshots/page_9.png" alt="BFCM Early Access email" /></div>
+  <div class="camp-block">
+    <div class="camp-img">
+      <img src="screenshots/page_9.png" alt="BFCM Early Access email" />
     </div>
-    <div class="camp-info">
-      <p class="camp-type">BFCM · VIP &amp; Winback Segments</p>
+    <div class="camp-data">
+      <p class="camp-type-tag">BFCM &nbsp;·&nbsp; VIP + Winback &nbsp;·&nbsp; Exclusive access</p>
       <h3 class="camp-title">Early Access — 25% Off Sitewide, Bigger Than Black Friday</h3>
-      <p class="camp-strategy">Short-form, action-led. Dark theme. Auto-applied code. Founder message for exclusivity. One red CTA button throughout.</p>
-      <div class="camp-stats">
-        <div class="cstat"><div class="cv">45.52%</div><div class="cl">Open Rate</div><div class="cs">10,010 recipients</div></div>
-        <div class="cstat"><div class="cv">3.78%</div><div class="cl">Click Rate</div><div class="cs">832 recipients</div></div>
-        <div class="cstat"><div class="cv">1.03%</div><div class="cl">Order Rate</div><div class="cs">227 orders</div></div>
-        <div class="cstat"><div class="cv">£40,879</div><div class="cl">Revenue</div><div class="cs">£171.76 AOV</div></div>
+      <p class="camp-note">Short, dark, action-led. One red CTA. Auto-applied discount. Founder message for exclusivity. Sent to VIP tiers, Early Sign-Up List, and Winback Early Access only.</p>
+      <div class="camp-metrics">
+        <div class="cm open-rate"><div class="cm-val">45.52%</div><div class="cm-lbl">Open Rate</div><div class="cm-sub">10,010 recipients</div></div>
+        <div class="cm click-rate"><div class="cm-val">3.78%</div><div class="cm-lbl">Click Rate</div><div class="cm-sub">832 clicks</div></div>
+        <div class="cm order-rate"><div class="cm-val">1.03%</div><div class="cm-lbl">Order Rate</div><div class="cm-sub">227 orders</div></div>
+        <div class="cm revenue"><div class="cm-val">£40,879</div><div class="cm-lbl">Revenue</div><div class="cm-sub">£171.76 AOV</div></div>
       </div>
     </div>
   </div>
 
   <!-- Gift Cards -->
-  <div class="camp-row flip">
-    <div class="camp-shot">
-      <div class="shot"><img src="screenshots/page_4.png" alt="Gift Cards email" /></div>
+  <div class="camp-block flip">
+    <div class="camp-img">
+      <img src="screenshots/page_4.png" alt="Gift Cards email" />
     </div>
-    <div class="camp-info">
-      <p class="camp-type">Gifting · Seasonal · Urgency Footer</p>
+    <div class="camp-data">
+      <p class="camp-type-tag">Gifting &nbsp;·&nbsp; Seasonal &nbsp;·&nbsp; Urgency footer</p>
       <h3 class="camp-title">Gift Cards — The Effortless Last-Minute Gift</h3>
-      <p class="camp-strategy">Hero-led gifting email with curated product pairings and a sale footer to catch stragglers — two messages, one send.</p>
-      <div class="camp-stats">
-        <div class="cstat"><div class="cv">52.41%</div><div class="cl">Open Rate</div><div class="cs">8,826 recipients</div></div>
-        <div class="cstat"><div class="cv">2.29%</div><div class="cl">Click Rate</div><div class="cs">376 recipients</div></div>
-        <div class="cstat"><div class="cv">0.41%</div><div class="cl">Order Rate</div><div class="cs">67 orders</div></div>
-        <div class="cstat"><div class="cv">$17,375</div><div class="cl">Revenue</div><div class="cs">$244.72 AOV</div></div>
+      <p class="camp-note">Gift card as hero — never the wrong fit, never the wrong choice. Curated product pairings below. Sale footer for those who missed it, without diluting the gifting feel.</p>
+      <div class="camp-metrics">
+        <div class="cm open-rate"><div class="cm-val">52.41%</div><div class="cm-lbl">Open Rate</div><div class="cm-sub">8,826 recipients</div></div>
+        <div class="cm click-rate"><div class="cm-val">2.29%</div><div class="cm-lbl">Click Rate</div><div class="cm-sub">376 clicks</div></div>
+        <div class="cm order-rate"><div class="cm-val">0.41%</div><div class="cm-lbl">Order Rate</div><div class="cm-sub">67 orders</div></div>
+        <div class="cm revenue"><div class="cm-val">$17,375</div><div class="cm-lbl">Revenue</div><div class="cm-sub">$244.72 AOV</div></div>
       </div>
     </div>
   </div>
 
   <!-- Capsule Wardrobe -->
-  <div class="camp-row">
-    <div class="camp-shot">
-      <div class="shot"><img src="screenshots/page_3.png" alt="Capsule Wardrobe email" /></div>
+  <div class="camp-block">
+    <div class="camp-img">
+      <img src="screenshots/page_3.png" alt="Capsule Wardrobe email" />
     </div>
-    <div class="camp-info">
-      <p class="camp-type">Seasonal · Product Education · Loyalty Push</p>
+    <div class="camp-data">
+      <p class="camp-type-tag">Seasonal &nbsp;·&nbsp; Product education &nbsp;·&nbsp; Loyalty + SMS push</p>
       <h3 class="camp-title">5 Spring Must-Haves — Your Capsule Closet</h3>
-      <p class="camp-strategy">Outfit-building narrative: trousers first, tops as options, overshirt as the finish. Dynamic loyalty + SMS sign-up blocks embedded in flow.</p>
-      <div class="camp-stats">
-        <div class="cstat"><div class="cv">51.84%</div><div class="cl">Open Rate</div><div class="cs">34,374 recipients</div></div>
-        <div class="cstat"><div class="cv">0.67%</div><div class="cl">Click Rate</div><div class="cs">442 recipients</div></div>
-        <div class="cstat"><div class="cv">0.10%</div><div class="cl">Order Rate</div><div class="cs">64 orders</div></div>
-        <div class="cstat"><div class="cv">$13,929</div><div class="cl">Revenue</div><div class="cs">$211.05 AOV</div></div>
+      <p class="camp-note">Outfit-building narrative, not a product list. Trousers as foundation → tops as options → overshirt as the finish. Dynamic loyalty block + SMS sign-up embedded in the send.</p>
+      <div class="camp-metrics">
+        <div class="cm open-rate"><div class="cm-val">51.84%</div><div class="cm-lbl">Open Rate</div><div class="cm-sub">34,374 recipients</div></div>
+        <div class="cm click-rate"><div class="cm-val">0.67%</div><div class="cm-lbl">Click Rate</div><div class="cm-sub">442 clicks</div></div>
+        <div class="cm order-rate"><div class="cm-val">0.10%</div><div class="cm-lbl">Order Rate</div><div class="cm-sub">64 orders</div></div>
+        <div class="cm revenue"><div class="cm-val">$13,929</div><div class="cm-lbl">Revenue</div><div class="cm-sub">$211.05 AOV</div></div>
       </div>
     </div>
   </div>
 
   <!-- Knitted Tops -->
-  <div class="camp-row flip">
-    <div class="camp-shot">
-      <div class="shot"><img src="screenshots/page_10.png" alt="Knitted Tops email" /></div>
+  <div class="camp-block flip">
+    <div class="camp-img">
+      <img src="screenshots/page_10.png" alt="Knitted Tops email" />
     </div>
-    <div class="camp-info">
-      <p class="camp-type">Drop Follow-Up · Category Spotlight</p>
-      <h3 class="camp-title">Trending Now — Knitted Tops</h3>
-      <p class="camp-strategy">Grouped by type first (Vests → T-Shirts → Polos → Shirts), then on-body. Texture close-ups. Clean editorial feel, no discounting.</p>
-      <div class="camp-stats">
-        <div class="cstat"><div class="cv">51.79%</div><div class="cl">Open Rate</div><div class="cs">37,881 recipients</div></div>
-        <div class="cstat"><div class="cv">0.68%</div><div class="cl">Click Rate</div><div class="cs">497 recipients</div></div>
-        <div class="cstat"><div class="cv">0.12%</div><div class="cl">Order Rate</div><div class="cs">88 orders</div></div>
-        <div class="cstat"><div class="cv">£13,552</div><div class="cl">Revenue</div><div class="cs">£148.92 AOV</div></div>
+    <div class="camp-data">
+      <p class="camp-type-tag">Drop follow-up &nbsp;·&nbsp; Category spotlight</p>
+      <h3 class="camp-title">Trending Now — Knitted Tops (Vests, T-Shirts, Polos, Shirts)</h3>
+      <p class="camp-note">Follow-up on a March drop, spotlighting the highest-traction category. Grouped by type first, styled on body second. Close-up textures, clean editorial tone, no discounting.</p>
+      <div class="camp-metrics">
+        <div class="cm open-rate"><div class="cm-val">51.79%</div><div class="cm-lbl">Open Rate</div><div class="cm-sub">37,881 recipients</div></div>
+        <div class="cm click-rate"><div class="cm-val">0.68%</div><div class="cm-lbl">Click Rate</div><div class="cm-sub">497 clicks</div></div>
+        <div class="cm order-rate"><div class="cm-val">0.12%</div><div class="cm-lbl">Order Rate</div><div class="cm-sub">88 orders</div></div>
+        <div class="cm revenue"><div class="cm-val">£13,552</div><div class="cm-lbl">Revenue</div><div class="cm-sub">£148.92 AOV</div></div>
       </div>
     </div>
   </div>
@@ -411,144 +461,222 @@
 
 <div class="divider"></div>
 
-<!-- SMS -->
+<!-- ── SMS ── -->
 <div id="sms" class="stripe">
-  <div class="section">
-    <p class="label">SMS Marketing</p>
-    <h2 class="title">SMS Campaigns &amp; Flows</h2>
-    <p class="subtitle">700K credits/month across US &amp; ROW. Consistent 13–16% CTR on campaigns. Abandonment flows converting above industry benchmarks.</p>
+  <div class="sec">
+    <p class="sec-label">SMS Marketing</p>
+    <h2 class="sec-title">SMS Campaigns &amp; Flows</h2>
+    <p class="sec-sub">Managing 700K monthly credits across US and ROW — split between campaigns and always-on flows. Every message earns its send.</p>
 
-    <div class="sms-layout">
+    <div class="sms-tabs">
+      <button class="sms-tab active" onclick="switchSMS('campaigns', this)">📣 Campaigns</button>
+      <button class="sms-tab" onclick="switchSMS('flows', this)">⚡ Abandonment Flows</button>
+    </div>
 
-      <!-- Screenshot -->
-      <div>
-        <p style="font-size:12px;color:var(--mid);margin-bottom:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">Campaign Performance</p>
-        <div class="shot" style="margin-bottom:20px">
-          <img src="screenshots/page_5.png" alt="SMS campaign results" />
+    <!-- CAMPAIGNS PANEL -->
+    <div id="sms-campaigns" class="sms-panel active">
+      <div class="sms-camp-layout">
+        <div>
+          <div class="sms-screenshot">
+            <img src="screenshots/page_5.png" alt="SMS campaign results in Klaviyo" />
+          </div>
         </div>
-        <div class="sms-cards">
+        <div class="sms-cards-grid">
           <div class="sc">
             <div class="sc-name">4 Shirts Bundle</div>
             <div class="sc-rev">$10,019</div>
-            <div class="sc-aov">$178.92 AOV</div>
-            <div class="sc-row"><span class="sl">CTR</span><span class="sv">14.08%</span></div>
-            <div class="sc-row"><span class="sl">Orders</span><span class="sv">54</span></div>
+            <div class="sc-aov">$178.92 AOV &nbsp;·&nbsp; 5,671 recipients</div>
+            <div class="sc-row"><span class="sl">Click Rate</span><span class="sv" style="color:var(--amber)">14.08%</span></div>
+            <div class="sc-row"><span class="sl">Orders</span><span class="sv" style="color:var(--green)">54</span></div>
+            <div class="sc-row"><span class="sl">Per recipient</span><span class="sv">$0.25</span></div>
           </div>
           <div class="sc">
             <div class="sc-name">Mercerised T-Shirts</div>
             <div class="sc-rev">$9,564</div>
-            <div class="sc-aov">$265.67 AOV</div>
-            <div class="sc-row"><span class="sl">CTR</span><span class="sv">13.68%</span></div>
-            <div class="sc-row"><span class="sl">Orders</span><span class="sv">36</span></div>
+            <div class="sc-aov">$265.67 AOV &nbsp;·&nbsp; 5,108 recipients</div>
+            <div class="sc-row"><span class="sl">Click Rate</span><span class="sv" style="color:var(--amber)">13.68%</span></div>
+            <div class="sc-row"><span class="sl">Orders</span><span class="sv" style="color:var(--green)">36</span></div>
+            <div class="sc-row"><span class="sl">Per recipient</span><span class="sv">$0.26</span></div>
           </div>
           <div class="sc">
             <div class="sc-name">Last Call — Sale</div>
             <div class="sc-rev">$8,438</div>
-            <div class="sc-aov">$191.78 AOV</div>
-            <div class="sc-row"><span class="sl">CTR</span><span class="sv">15.82%</span></div>
-            <div class="sc-row"><span class="sl">Orders</span><span class="sv">42</span></div>
+            <div class="sc-aov">$191.78 AOV &nbsp;·&nbsp; 4,724 recipients</div>
+            <div class="sc-row"><span class="sl">Click Rate</span><span class="sv" style="color:var(--amber)">15.82%</span></div>
+            <div class="sc-row"><span class="sl">Orders</span><span class="sv" style="color:var(--green)">42</span></div>
+            <div class="sc-row"><span class="sl">Per recipient</span><span class="sv">$0.28</span></div>
           </div>
           <div class="sc">
             <div class="sc-name">New Winter Styles</div>
             <div class="sc-rev">$7,777</div>
-            <div class="sc-aov">$268.18 AOV</div>
-            <div class="sc-row"><span class="sl">CTR</span><span class="sv">13.61%</span></div>
-            <div class="sc-row"><span class="sl">Orders</span><span class="sv">29</span></div>
+            <div class="sc-aov">$268.18 AOV &nbsp;·&nbsp; 5,425 recipients</div>
+            <div class="sc-row"><span class="sl">Click Rate</span><span class="sv" style="color:var(--amber)">13.61%</span></div>
+            <div class="sc-row"><span class="sl">Orders</span><span class="sv" style="color:var(--green)">29</span></div>
+            <div class="sc-row"><span class="sl">Per recipient</span><span class="sv">$0.20</span></div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Flows -->
-      <div>
-        <p style="font-size:12px;color:var(--mid);margin-bottom:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">Abandonment Flows · Last 30 Days</p>
-        <div class="shot" style="margin-bottom:20px">
-          <img src="screenshots/page_6.png" alt="SMS flow results" />
+    <!-- FLOWS PANEL -->
+    <div id="sms-flows" class="sms-panel">
+      <div class="sms-screenshot" style="margin-bottom:32px">
+        <img src="screenshots/page_6.png" alt="SMS flow performance in Klaviyo" />
+      </div>
+      <div class="flow-grid">
+        <div class="fc">
+          <div class="fc-top">
+            <p class="fc-name">Browse Abandonment</p>
+            <div class="fc-ctr">25.3%</div>
+            <p class="fc-ctr-lbl">Click-through rate &nbsp;·&nbsp; 2,049 delivered</p>
+          </div>
+          <div class="fc-bot">
+            <div class="fc-row"><span class="fl">Placed Order Rate</span><span class="fv" style="color:var(--green)">4.8%</span></div>
+            <div class="fc-row"><span class="fl">Revenue</span><span class="fv">$19,000+</span></div>
+            <div class="fc-row"><span class="fl">Skipped (smart logic)</span><span class="fv">19,422</span></div>
+          </div>
         </div>
-        <div class="flow-cards">
-          <div class="fc">
-            <div class="fc-top">
-              <p class="fc-name">Browse Abandonment</p>
-              <div class="fc-ctr">25.3%</div>
-              <p class="fc-ctr-lbl">Click-through rate</p>
-            </div>
-            <div class="fc-bot">
-              <div class="fc-row"><span class="fl">Placed Order Rate</span><span class="fv">4.8%</span></div>
-              <div class="fc-row"><span class="fl">Revenue</span><span class="fv">$19K+</span></div>
-            </div>
+        <div class="fc">
+          <div class="fc-top">
+            <p class="fc-name">Add to Cart Abandonment</p>
+            <div class="fc-ctr">25.6%</div>
+            <p class="fc-ctr-lbl">Click-through rate &nbsp;·&nbsp; 503 delivered</p>
           </div>
-          <div class="fc">
-            <div class="fc-top">
-              <p class="fc-name">Add to Cart Abandonment</p>
-              <div class="fc-ctr">25.6%</div>
-              <p class="fc-ctr-lbl">Click-through rate</p>
-            </div>
-            <div class="fc-bot">
-              <div class="fc-row"><span class="fl">Placed Order Rate</span><span class="fv">11.1%</span></div>
-              <div class="fc-row"><span class="fl">Revenue</span><span class="fv">$15.4K+</span></div>
-            </div>
+          <div class="fc-bot">
+            <div class="fc-row"><span class="fl">Placed Order Rate</span><span class="fv" style="color:var(--green)">11.1%</span></div>
+            <div class="fc-row"><span class="fl">Revenue</span><span class="fv">$15,400+</span></div>
+            <div class="fc-row"><span class="fl">Skipped (smart logic)</span><span class="fv">3,735</span></div>
           </div>
-          <div class="fc">
-            <div class="fc-top">
-              <p class="fc-name">Session Abandonment · A/B Test</p>
-              <div class="fc-ctr">16.4%</div>
-              <p class="fc-ctr-lbl">Click-through rate</p>
-            </div>
-            <div class="fc-bot">
-              <div class="fc-row"><span class="fl">Placed Order Rate</span><span class="fv">2.5%</span></div>
-              <div class="fc-row"><span class="fl">Revenue</span><span class="fv">$11K+</span></div>
-            </div>
+        </div>
+        <div class="fc">
+          <div class="fc-top">
+            <p class="fc-name">Session Abandonment · A/B Test</p>
+            <div class="fc-ctr">16.4%</div>
+            <p class="fc-ctr-lbl">Click-through rate &nbsp;·&nbsp; 2,172 delivered</p>
+          </div>
+          <div class="fc-bot">
+            <div class="fc-row"><span class="fl">Placed Order Rate</span><span class="fv" style="color:var(--green)">2.5%</span></div>
+            <div class="fc-row"><span class="fl">Revenue</span><span class="fv">$11,000+</span></div>
+            <div class="fc-row"><span class="fl">Skipped (smart logic)</span><span class="fv">4,631</span></div>
           </div>
         </div>
       </div>
+    </div>
 
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ── AUTOMATION ── -->
+<div id="automation" class="sec">
+  <p class="sec-label">Flow Architecture</p>
+  <h2 class="sec-title">How the automation is built</h2>
+  <p class="sec-sub">A partial view of the Checkout Abandonment flow I designed in Miro. Every flow is an orchestrated system — not just a trigger.</p>
+
+  <div class="auto-layout">
+    <div class="auto-shot">
+      <img src="screenshots/page_7.png" alt="Checkout abandonment flow diagram" />
+    </div>
+    <div class="auto-points">
+      <div class="auto-point">
+        <div class="ap-num">01</div>
+        <div class="ap-title">Multi-flow orchestration</div>
+        <p class="ap-desc">Customers in Welcome or Post-Purchase flows get a lite version — enough urgency, none of the pressure. Profile tagging prevents overlap across every touchpoint.</p>
+      </div>
+      <div class="auto-point">
+        <div class="ap-num">02</div>
+        <div class="ap-title">First-time vs. returning splits</div>
+        <p class="ap-desc">Conditional splits at every decision point. New customers get reassurance and USPs. Returning customers get recognition and urgency. Same trigger, different experience.</p>
+      </div>
+      <div class="auto-point">
+        <div class="ap-num">03</div>
+        <div class="ap-title">Profile tagging for clean data</div>
+        <p class="ap-desc">Tags fire on entry and exit to enable precise segmentation, easy exclusions, and a full picture of where each customer is in their journey at any time.</p>
+      </div>
     </div>
   </div>
 </div>
 
 <div class="divider"></div>
 
-<!-- AUTOMATION / STRATEGY -->
-<div id="automation" class="section">
-  <p class="label">Flow Architecture</p>
-  <h2 class="title">How the automation is built</h2>
-  <p class="subtitle">Every flow is orchestrated — not just triggered. Here's a partial view of the checkout abandonment flow logic built in Miro.</p>
+<!-- ── HOW I WORK ── -->
+<div id="how" class="stripe">
+  <div class="sec">
+    <p class="sec-label">Approach</p>
+    <h2 class="sec-title">How I Work</h2>
+    <p class="sec-sub">I bring strategy and structure to CRM — not just campaign execution. Here's what that looks like in practice.</p>
 
-  <div class="shot" style="margin-bottom:48px">
-    <img src="screenshots/page_7.png" alt="Checkout abandonment flow diagram" />
-  </div>
+    <div class="how-grid">
 
-  <div class="strat-grid">
-    <div class="strat-card">
-      <div class="sn">01</div>
-      <h3 class="st">Multi-Flow Orchestration</h3>
-      <p class="sd">Customers already in nurturing flows get a lite version. Profile tagging prevents overlap and keeps the experience coherent across every touchpoint.</p>
-    </div>
-    <div class="strat-card">
-      <div class="sn">02</div>
-      <h3 class="st">First-Time vs. Returning Splits</h3>
-      <p class="sd">Conditional splits at every decision point. First-time customers get reassurance and USPs. Returning customers get urgency and loyalty recognition.</p>
-    </div>
-    <div class="strat-card">
-      <div class="sn">03</div>
-      <h3 class="st">ROI-Led Channel Decisions</h3>
-      <p class="sd">Cut ROW SMS send volume by 50% by removing low-ROI markets. Result: conversion +20%, repeat purchase rate +37%, AOV +15%.</p>
+      <div class="how-card">
+        <div class="how-icon">📊</div>
+        <h3 class="how-title">Data-Oriented Decision Making</h3>
+        <p class="how-desc">Every strategic call is backed by numbers. Whether it's cutting SMS send volume in underperforming markets or doubling down on a campaign angle that converts — I read the data first, then act. I track open rates, CTR, placed order rate, revenue per recipient, AOV, RPR, and more to build a clear picture of what's working.</p>
+      </div>
+
+      <div class="how-card">
+        <div class="how-icon">🗺️</div>
+        <h3 class="how-title">Customer Journey Thinking</h3>
+        <p class="how-desc">I design for the full lifecycle — from the first opt-in to the fifth purchase and beyond. That means thinking about what a customer needs to hear at each stage, how different segments behave, and how to reduce friction at every step. I map journeys before building flows, not after.</p>
+      </div>
+
+      <div class="how-card">
+        <div class="how-icon">🔗</div>
+        <h3 class="how-title">Multi-Channel Orchestration</h3>
+        <p class="how-desc">I connect channels so they work together, not in parallel. Email, SMS, push notifications, and loyalty programmes each have a role — and I make sure the message, timing, and audience are coordinated so customers never feel spammed, and always feel considered.</p>
+        <div class="channel-pills">
+          <span class="pill">Email</span>
+          <span class="pill">SMS</span>
+          <span class="pill">Push Notifications</span>
+          <span class="pill">Loyalty</span>
+        </div>
+      </div>
+
+      <div class="how-card">
+        <div class="how-icon">🎯</div>
+        <h3 class="how-title">Smart Segmentation &amp; Personalisation</h3>
+        <p class="how-desc">The right message to the right person matters more than volume. I build segments based on purchase behaviour, engagement history, lifecycle stage, and RFM signals — then create genuinely personalised content within those segments, not just a first name in the subject line.</p>
+      </div>
+
+      <div class="how-card">
+        <div class="how-icon">🧪</div>
+        <h3 class="how-title">Test, Learn, Iterate</h3>
+        <p class="how-desc">I run A/B tests continuously — on subject lines, send times, copy angles, CTA placement, and flow timing. I document what wins, and I build those learnings into the next campaign. Improvement is systematic, not accidental.</p>
+      </div>
+
+      <div class="how-card">
+        <div class="how-icon">✍️</div>
+        <h3 class="how-title">End-to-End Campaign Ownership</h3>
+        <p class="how-desc">I write the brief, define the copy angle, direct the design, build the segments, schedule the send, and analyse the results. I don't hand things off and hope — I stay close to every stage so nothing gets lost in translation.</p>
+      </div>
+
     </div>
   </div>
 </div>
 
-<!-- CONTACT -->
+<!-- ── CONTACT ── -->
 <div class="divider"></div>
 <div class="contact-wrap" id="contact">
   <h2>Let's talk.</h2>
-  <p>Open to CRM Manager roles and freelance engagements.</p>
+  <p>Open to CRM Manager roles and freelance CRM engagements.</p>
   <a href="mailto:budu.valentina@gmail.com" class="btn">budu.valentina@gmail.com</a>
 </div>
 
-<!-- FOOTER -->
+<!-- ── FOOTER ── -->
 <footer>
   <span>© 2026 Valentina Budu</span>
-  <span>CRM Manager &nbsp;·&nbsp; Email &amp; SMS</span>
+  <span>CRM Manager &nbsp;·&nbsp; Email · SMS · Push · Loyalty</span>
 </footer>
+
+<script>
+  function switchSMS(panel, btn) {
+    document.querySelectorAll('.sms-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.sms-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('sms-' + panel).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
 
 </body>
 </html>
